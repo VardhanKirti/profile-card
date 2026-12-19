@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirti Vardhan · AI Engineer</title>
+<script>
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  let preference;
+  try { preference = localStorage.getItem('kirti-theme'); } catch {}
+  document.documentElement.dataset.theme = preference || (systemTheme.matches ? 'dark' : 'light');
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg:#f3f1ec; --dot:#dedbd4; --paper:#fffefa; --soft:#f8f7f3;
+    --ink:#24231f; --body:#514f49; --muted:#69655f; --line:#e6e3dc;
+    --accent:#a73c18; --tint:#ffeee4; --hover:#efede7;
+  }
+  [data-theme=dark] {
+    color-scheme: dark;
+    --bg:#141517; --dot:#292a2e; --paper:#202125; --soft:#26272b;
+    --ink:#faf7f0; --body:#d5d3cd; --muted:#b9b7b1; --line:#404146;
+    --accent:#ffa780; --tint:#482e26; --hover:#34353b;
+  }
+  * { box-sizing:border-box }
+  body {
+    margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center;
+    padding:36px 16px; font:15px/1.5 "Segoe UI",system-ui,sans-serif; color:var(--ink);
+    background:radial-gradient(var(--dot) .8px,transparent 1px) center/18px 18px var(--bg);
+  }
+  body, article, footer, button, a, canvas { transition:background-color .3s,color .25s,border-color .25s,filter .4s }
+  article {
+    width:min(100%,648px); min-width:0; background:var(--paper); border-radius:26px;
+    overflow:hidden; box-shadow:0 24px 65px -22px #271d1333,0 3px 8px #23180009,0 0 0 1px #71604824;
+    --pad:34px;
+  }
+  header { height:168px; position:relative; background:#f4dec1 }
+  canvas { width:100%; height:100%; display:block; object-fit:cover; object-position:58% center }
+  [data-theme=dark] canvas { filter:brightness(.79) saturate(.84) }
+  nav,.row,.links,.chips,section,footer,button,a { display:flex; align-items:center; gap:8px }
+  nav { position:absolute; right:16px; top:15px }
+  button,a {
+    justify-content:center; font:inherit; font-size:14px; font-weight:550; color:inherit;
+    cursor:pointer; background:none; border:0; border-radius:10px; text-decoration:none;
+    padding:0 12px; min-height:40px;
+  }
+  button:hover,a:hover { background:var(--hover) }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+  svg { width:18px; height:18px; flex:none; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+  nav button { min-height:35px; font-size:13px; background:color-mix(in srgb,var(--paper) 91%,transparent); box-shadow:0 1px 4px #37221117 }
+  kbd { font:12px "Segoe UI",sans-serif; color:var(--body); border:1px solid var(--line); background:var(--soft); padding:1px 5px; border-radius:5px }
+  #theme { width:36px; padding:0 }
+  main { padding:0 var(--pad) 30px }
+  .avatar {
+    position:relative; margin-top:-48px; width:94px; height:94px; border-radius:24px; display:grid; place-items:center;
+    background:#282420; color:#fff2da; border:5px solid var(--paper); font:43px Georgia,serif;
+    letter-spacing:-4px; padding-right:4px; box-shadow:inset 0 0 0 1px #fff2,0 3px 6px #2717000b;
+  }
+  .row, footer { justify-content:space-between }
+  h1 { font-size:clamp(30px,6vw,40px); line-height:1.14; letter-spacing:-.05em; margin:13px 0 4px; font-weight:700 }
+  .role { color:var(--accent); font-size:17px; font-weight:600 }
+  .links a { width:40px; border:1px solid var(--line); border-radius:50%; color:var(--body) }
+  .links svg { width:19px; height:19px }
+  section { margin:20px 0 17px; border-bottom:1px solid var(--line); gap:23px }
+  section button { color:var(--muted); border-radius:4px; padding:0; min-height:44px; gap:6px }
+  section button:hover { color:var(--accent); background:none }
+  section button[aria-pressed=true] { color:var(--ink); box-shadow:0 2px var(--accent); border-radius:0 }
+  #json { margin-left:auto; font:600 13px Consolas,monospace }
+  p { margin:0; color:var(--body); font-size:16px; line-height:1.62 }
+  h2 { margin:24px 0 11px; font-size:11px; color:var(--muted); letter-spacing:.15em; text-transform:uppercase }
+  .chips { flex-wrap:wrap; gap:7px }
+  .chips button { font-size:13px; gap:6px; padding:0 10px; min-height:37px; border:1px solid var(--line); background:var(--soft); border-radius:20px }
+  .chips svg { width:16px; color:var(--accent) }
+  .chips button:is(:hover,[aria-expanded=true]) { background:var(--tint); border-color:var(--accent) }
+  #tip { font-size:14px; margin-top:12px; color:var(--body); border-left:2px solid var(--accent); padding-left:10px }
+  footer { padding:18px var(--pad); background:var(--soft); border-top:1px solid var(--line); flex-wrap:wrap }
+  #email { padding:0; color:var(--body); font-weight:500; font-size:14px; overflow-wrap:anywhere }
+  #email:hover { color:var(--accent); background:none }
+  #email svg { width:16px }
+  footer a,.inverse { background:var(--ink); color:var(--paper); padding:0 17px; min-height:43px }
+  footer a:hover,.inverse:hover { background:var(--accent) }
+  #metrics { display:grid; grid-template-columns:repeat(3,1fr); color:var(--body); gap:10px; font-size:13px }
+  strong { display:block; color:var(--accent); font-size:28px; letter-spacing:-.04em }
+  #source { background:var(--soft); padding:12px; border-radius:12px }
+  pre { max-height:38vh; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; margin:8px 0; font:14px/1.6 Consolas,monospace; color:var(--body) }
+  pre b { color:var(--accent) }
+  dialog { width:min(440px,94vw); padding:10px; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:18px; box-shadow:0 18px 70px #0003 }
+  dialog::backdrop { background:#14100e66; backdrop-filter:blur(4px) }
+  dialog h2 { margin:8px 11px 14px }
+  dialog button { width:100%; justify-content:flex-start; min-height:48px }
+  dialog button:focus { background:var(--tint); color:var(--accent); outline:none }
+  dialog button:focus::after { content:"↵"; margin-left:auto }
+  #toast { position:fixed; bottom:20px; left:50%; transform:translate(-50%,10px); opacity:0; pointer-events:none; border-radius:14px; box-shadow:0 4px 20px #0002; transition:.25s }
+  #toast.show { opacity:1; transform:translate(-50%,0) }
+  [hidden] { display:none!important }
+  @media(max-width:600px) {
+    body { padding:16px 10px }
+    article { --pad:20px; border-radius:20px }
+    header { height:142px }
+    canvas { object-position:82% center }
+    nav { right:10px; top:10px }
+    kbd { display:none }
+    .avatar { width:80px; height:80px; font-size:36px; margin-top:-40px }
+    .row { flex-wrap:wrap }
+    .links { gap:5px; margin-top:10px }
+    .links a { width:36px; min-height:36px }
+    p { font-size:15px }
+    footer { justify-content:center }
+    footer a { width:100% }
+    .chips button { min-height:41px }
+    section { gap:18px }
+  }
+  @media(prefers-reduced-motion:reduce) { * { transition:none!important } }
+</style>
+</head>
+<body>
+<article aria-label="Kirti Vardhan profile">
+  <header>
+    <canvas width="1944" height="504" aria-hidden="true"></canvas>
+    <nav aria-label="Profile settings">
+      <button id="commands" aria-haspopup="dialog">Commands <kbd>Ctrl K</kbd></button>
+      <button id="theme"></button>
+    </nav>
+  </header>
+  <main>
+    <div class="avatar" aria-hidden="true">KV</div>
+    <div class="row">
+      <div><h1>Kirti Vardhan</h1><div class="role">AI Engineer</div></div>
+      <div class="links">
+        <a href="https://github.com/VardhanKirti" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="fill:currentColor;stroke:none"><path d="M12 1a11 11 0 0 0-3.5 21.43c.55.1.75-.24.75-.53v-2.1c-3.06.67-3.7-1.3-3.7-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.69.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.51.23 2.63.12 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.57 5.16-5.02 5.43.4.35.75 1.02.75 2.06v3.05c0 .29.2.64.76.53A11 11 0 0 0 12 1"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/kirti-vardhan-102a08251/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill-rule="evenodd" d="M4 2h16q2 0 2 2v16q0 2-2 2H4q-2 0-2-2V4q0-2 2-2M5 9h3v10H5zm1.5-5a1.7 1.7 0 1 0 .01 3.4A1.7 1.7 0 0 0 6.5 4M10 9h3v1.4C14.5 8 19.5 8 19.5 13v6h-3v-5.3c0-2.7-3.5-2.6-3.5 0V19h-3z"/></svg></a>
+        <a href="https://vardhankirti.github.io/portfolio/" aria-label="Portfolio" title="Portfolio" data-icon="globe"></a>
+      </div>
+    </div>
+    <section aria-label="Profile view">
+      <button id="bio">About</button><button id="stats">Key metrics</button>
+      <button id="json" data-icon="braces">JSON</button>
+    </section>
+    <p id="summary">I build AI agents that help people plan careers and find homes. I design how agents share work, check their answers, and hand decisions back to people.</p>
+    <div id="metrics" hidden>
+      <div><strong>750+</strong>Career app users</div>
+      <div><strong>17</strong>GPT-4.1 workflows</div>
+      <div><strong>590+</strong>CI/CD deployments</div>
+    </div>
+    <div id="source" hidden>
+      <div class="row"><code>profile.json</code><button id="copyJson" data-icon="copy">Copy JSON</button></div>
+      <pre tabindex="0" aria-label="Profile JSON"></pre>
+    </div>
+    <h2>Skills</h2>
+    <div class="chips">
+      <button data-icon="code" data-tip="I use Python and LangGraph to route tasks between specialist agents.">Python &amp; LangGraph</button>
+      <button data-icon="nodes" data-tip="I validate tool calls and route sensitive actions to a human reviewer.">AI Agent Systems</button>
+      <button data-icon="cloud" data-tip="I deploy FastAPI and Express services to Google Cloud through CI/CD.">Cloud Architecture (GCP)</button>
+    </div>
+    <div id="tip" role="status" hidden></div>
+  </main>
+  <footer>
+    <button id="email" title="Copy email" aria-label="Copy email vardhankirti816@gmail.com">vardhankirti816@gmail.com</button>
+    <a id="contact">Get in touch</a>
+  </footer>
+</article>
+<dialog aria-labelledby="heading">
+  <h2 id="heading" class="row">Quick commands <kbd>Esc</kbd></h2>
+  <div id="actions"></div>
+</dialog>
+<div id="toast" class="inverse row" role="status"></div>
+<script>
+  const $ = selector => document.querySelector(selector);
+  const icons = {
+    globe:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2',
+    sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+    moon:'M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z',
+    code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+    nodes:'M15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M10.5 8L6 15m7.5-7 4.5 7M8 18h8',
+    cloud:'M6.5 19a5 5 0 0 1-.5-10 7 7 0 0 1 13.5 2A4 4 0 0 1 18 19Z',
+    braces:'M9 3Q6 3 6 6v3q0 3-3 3 3 0 3 3v3q0 3 3 3M15 3q3 0 3 3v3q0 3 3 3-3 0-3 3v3q0 3-3 3',
+    copy:'M9 9h12v12H9zM5 15H3V3h12v2',
+    arrow:'M5 19 19 5M6 5h13v13',
+    chart:'M5 20v-7m7 7V4m7 16V9',
+    person:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 1 1 16 0'
+  };
+  const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
+  const email = $('#email').textContent;
+  const skills = [...document.querySelectorAll('.chips button')];
+  const root = document.documentElement;
+  let panel = 'bio', showJSON = false, selected = null;
+  document.querySelectorAll('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
+  $('#email').insertAdjacentHTML('beforeend',icon('copy'));
+  $('#contact').href = 'mailto:' + email;
+  $('#contact').insertAdjacentHTML('beforeend',icon('arrow'));
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) $('kbd').textContent = '⌘ K';
+
+  function render() {
+    const dark = root.dataset.theme === 'dark';
+    $('#theme').innerHTML = icon(dark ? 'sun' : 'moon');
+    $('#theme').title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    $('#theme').setAttribute('aria-label',$('#theme').title);
+    $('#summary').hidden = showJSON || panel !== 'bio';
+    $('#metrics').hidden = showJSON || panel !== 'stats';
+    $('#source').hidden = !showJSON;
+    for (const id of ['bio','stats','json']) {
+      $('#' + id).setAttribute('aria-pressed',id === (showJSON ? 'json' : panel));
+    }
+    skills.forEach(skill => {
+      skill.setAttribute('aria-expanded',skill === selected);
+      skill.setAttribute('aria-controls','tip');
+    });
+    $('#tip').hidden = !selected;
+    $('#tip').textContent = selected?.dataset.tip || '';
+    if (showJSON) {
+      const profile = {
+        name:$('h1').textContent, role:$('.role').textContent, email,
+        bio:$('#summary').textContent,
+        metrics:Object.fromEntries([...$('#metrics').children].map(item =>
+          [item.lastChild.textContent,item.firstChild.textContent])),
+        skills:skills.map(skill => skill.textContent),
+        links:Object.fromEntries([...document.querySelectorAll('.links a')].map(a => [a.title,a.href])),
+        theme:root.dataset.theme, selectedSkill:selected?.textContent || null
+      };
+      const code = $('pre');
+      code.textContent = JSON.stringify(profile,null,2);
+      code.innerHTML = code.innerHTML.replace(/^(\s*"[^"]+"):/gm,'<b>$1</b>:');
+    }
+  }
+  function changeTheme(theme) {
+    root.dataset.theme = theme;
+    render();
+  }
+  systemTheme.onchange = e => {
+    if (!preference) changeTheme(e.matches ? 'dark' : 'light');
+  };
+  $('#theme').onclick = () => {
+    preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    changeTheme(preference);
+    try { localStorage.setItem('kirti-theme',preference); } catch {}
+  };
+  function setPanel(id) {
+    panel = id;
+    showJSON = false;
+    render();
+  }
+  $('#bio').onclick = () => setPanel('bio');
+  $('#stats').onclick = () => setPanel('stats');
+  $('#json').onclick = () => { showJSON = !showJSON; render(); };
+  skills.forEach(skill => skill.onclick = () => {
+    selected = selected === skill ? null : skill;
+    render();
+  });
+
+  let timer;
+  async function copy(value,label) {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(value);
+      copied = true;
+    } catch {
+      // Some browsers only support selection-based copying on file URLs.
+      const previous = document.activeElement;
+      const field = document.createElement('textarea');
+      field.value = value;
+      field.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.append(field);
+      field.select();
+      try { copied = document.execCommand('copy'); } catch {}
+      field.remove();
+      previous.focus({preventScroll:true});
+    }
+    if (!copied) return prompt('Copy manually',value);
+    const toast = $('#toast');
+    toast.textContent = label + ' copied';
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'),2100);
+  }
+  $('#email').onclick = () => copy(email,'Email');
+  $('#copyJson').onclick = () => copy($('pre').textContent,'JSON');
+
+  const dialog = $('dialog');
+  function openCommands() {
+    const actions = [
+      ['copy','Copy email','email'],
+      [root.dataset.theme === 'dark' ? 'sun' : 'moon',$('#theme').title,'theme'],
+      ['person','Show brief bio','bio'],
+      ['chart','Show key metrics','stats'],
+      ['braces',showJSON ? 'Close JSON view' : 'Show JSON view','json']
+    ];
+    $('#actions').replaceChildren();
+    for (const [symbol,label,id] of actions) {
+      if (!showJSON && id === panel) continue;
+      const button = document.createElement('button');
+      button.innerHTML = icon(symbol) + label;
+      button.onclick = () => {
+        dialog.close();
+        $('#' + id).click();
+      };
+      $('#actions').append(button);
+    }
+    dialog.showModal();
+    $('#actions button').focus();
+  }
+  $('#commands').onclick = openCommands;
+  dialog.onclick = e => {
+    const rect = dialog.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+  };
+  document.addEventListener('keydown',e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (!e.repeat) dialog.open ? dialog.close() : openCommands();
+    } else if (dialog.open && ['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(e.key)) {
+      e.preventDefault();
+      const list = [...dialog.querySelectorAll('button')];
+      const delta = ['ArrowUp','ArrowLeft'].includes(e.key) ? -1 : 1;
+      const index = (list.indexOf(document.activeElement) + delta + list.length) % list.length;
+      list[e.key === 'Home' ? 0 : e.key === 'End' ? list.length-1 : index].focus();
+    } else if (!dialog.open && e.key === 'Escape') {
+      if (selected) selected = null;
+      else showJSON = false;
+      render();
+    }
+  });
+  render();
+
+  // A seeded landscape keeps the same ridgelines at every screen size.
+  function landscape() {
+    const ctx = $('canvas').getContext('2d');
+    ctx.scale(3,3);
+    let seed = 476;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const sky = ctx.createLinearGradient(0,0,0,145);
+    sky.addColorStop(0,'#f6e6ce');
+    sky.addColorStop(1,'#ffbf88');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0,0,648,168);
+    ctx.fillStyle = '#e86130';
+    ctx.beginPath();
+    ctx.arc(403,85,31,0,Math.PI*2);
+    ctx.fill();
+    for (let i=0;i<70;i++) {
+      ctx.fillStyle = '#fff6d832';
+      ctx.fillRect(random()*648,random()*94+17,random()*96,random()*1.5);
+    }
+    function ridge(points,color,roughness,trees=0) {
+      const heights = [];
+      function split(x,y,end,level) {
+        if (end-x<=1) { heights[x]=y; return; }
+        const mid = Math.floor((x+end)/2);
+        const height = (y+level)/2 + (random()-.5)*Math.pow(end-x,.67)*roughness;
+        split(x,y,mid,height);
+        split(mid,height,end,level);
+      }
+      for (let i=1;i<points.length;i++) split(...points[i-1],...points[i]);
+      ctx.fillStyle = color;
+      heights.forEach((y,x) => {
+        ctx.fillRect(x,y,1.1,170-y);
+        if (trees && random()<.42) {
+          const h = trees * (.15+random()**3) * (.3+Math.abs(x-330)/320);
+          for (let i=0;i<h;i+=.55) {
+            const w = (.05+random()*.14)*i;
+            ctx.fillRect(x-w,y-h+i,w*2+.35,1);
+          }
+        }
+      });
+    }
+    ridge([[0,70],[80,87],[157,44],[184,63],[216,54],[306,95],[337,72],[395,99],[480,61],[550,83],[648,48]],'#e5a16e',1.3);
+    ridge([[0,64],[69,87],[127,71],[217,107],[276,82],[360,122],[452,95],[525,70],[565,84],[648,58]],'#ce794d',1.1);
+    ridge([[0,83],[93,109],[174,93],[260,125],[349,139],[450,110],[511,103],[648,69]],'#a95135',.7,7);
+    ridge([[0,96],[70,108],[135,125],[200,118],[322,154],[419,146],[565,104],[648,96]],'#783d2b',.6,14);
+    ridge([[0,120],[88,133],[208,146],[310,169],[430,157],[557,132],[648,117]],'#422d25',.5,32);
+    ctx.strokeStyle='#5e392a';
+    ctx.lineWidth=1.3;
+    for (const [x,y,w] of [[275,43,6],[297,34,4],[310,49,5]]) {
+      ctx.beginPath();
+      ctx.moveTo(x-w,y-2);
+      ctx.quadraticCurveTo(x-2,y-2,x,y+1);
+      ctx.quadraticCurveTo(x+2,y-3,x+w,y-3);
+      ctx.stroke();
+    }
+    const pixels = ctx.getImageData(0,0,1944,504);
+    for (let i=0;i<pixels.data.length;i+=4) {
+      const grain = (random()-.5)*25;
+      for (let j=0;j<3;j++) pixels.data[i+j]+=grain;
+    }
+    ctx.putImageData(pixels,0,0);
+  }
+  landscape();
+</script>
+</body>
+</html>
+
